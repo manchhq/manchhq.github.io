@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.serena/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+docs/superpowers/
