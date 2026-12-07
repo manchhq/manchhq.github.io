@@ -1,0 +1,112 @@
+---
+import Site from '../layouts/Site.astro';
+import catalog from '../data/catalog.json';
+import { projects } from '../data/projects';
+const base = import.meta.env.BASE_URL;
+---
+
+<Site
+  title="Rust crate catalog — Manch, Katha, and Kathputli"
+  description="Compare all Manch ecosystem crates, their responsibilities, source repositories, and verified publication status. Choose an event store, actor primitive, or agent component."
+  current="libraries"
+>
+  <section class="shell catalog-intro">
+    <p class="breadcrumb">The building blocks</p>
+    <h1>Find your next dependency.</h1>
+    <p class="large-copy">
+      Small pieces with explicit responsibilities. Start with the project you
+      need, then choose a crate.
+    </p>
+    <div class="catalog-nav" aria-label="Jump to project">
+      {projects.map((project) => (
+        <a href={`#${project.slug}`}>{project.name}</a>
+      ))}
+    </div>
+    <p class="source-note">
+      Publication checked {catalog.checkedAt}. “Published” means a non-yanked
+      release with matching repository ownership and available docs.rs
+      documentation. It does not imply API stability.
+    </p>
+  </section>
+  <div class="shell catalog">
+    {projects.map((project) => (
+      <section id={project.slug} class="catalog-group">
+        <div class="catalog-group-heading">
+          <div>
+            <span lang="hi" class={`catalog-script ${project.slug}`}>
+              {project.devanagari}
+            </span>
+            <h2>{project.name}</h2>
+            <p>{project.short}</p>
+          </div>
+          <a class="text-link" href={`${base}${project.slug}/`}>
+            Read the introduction
+          </a>
+        </div>
+        <div class="crate-list">
+          {catalog.crates
+            .filter((crate) => crate.project === project.slug)
+            .map((crate) => (
+              <article
+                id={
+                  crate.name === project.slug
+                    ? `${crate.name}-crate`
+                    : crate.name
+                }
+                class="crate"
+              >
+                <div class="crate-header">
+                  <h3>
+                    <code>{crate.name}</code>
+                  </h3>
+                  <span
+                    class={`status ${crate.status === 'published' ? 'published' : ''}`}
+                  >
+                    {crate.status === 'published' ? 'Published' : 'Unreleased'}
+                  </span>
+                </div>
+                <p>{crate.description}</p>
+                {crate.status ===
+                  'published' && <pre class="install"><code>cargo add {crate.name}@{crate.version}</code></pre>}
+                <div class="crate-links">
+                  <a
+                    href={`https://github.com/manchhq/${project.slug}/blob/${catalog.revisions[project.slug]}/${crate.path}`}
+                  >
+                    Source manifest
+                  </a>
+                  {crate.status === 'published' ? (
+                    <>
+                      <a href={`https://crates.io/crates/${crate.name}`}>
+                        crates.io
+                      </a>
+                      <a
+                        href={`https://docs.rs/${crate.name}/${crate.version}/`}
+                      >
+                        API docs
+                      </a>
+                    </>
+                  ) : (
+                    <span>
+                      Available from the repository; no registry install.
+                    </span>
+                  )}
+                </div>
+              </article>
+            ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <section class="shell catalog-note">
+    <h2>A catalog, kept close to the source.</h2>
+    <p>
+      The inventory follows workspace members at reviewed source revisions.
+      Planned features are described on project pages and are not listed as
+      installable crates. Library guides and API references stay with their
+      source repositories.
+    </p>
+    <a href="https://github.com/manchhq/manchhq.github.io#updating-content">
+      How this catalog is maintained
+    </a>
+  </section>
+</Site>

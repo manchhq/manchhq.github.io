@@ -7,7 +7,7 @@ governs:
 
 # Product
 
-Source: [issue #1](https://github.com/manchhq/website/issues/1), approved for implementation by the user on 2026-12-08.
+Source: [issue #1](https://github.com/manchhq/manchhq.github.io/issues/1), approved for implementation by the user on 2026-12-08.
 
 ## Purpose and audience
 
@@ -23,4 +23,4 @@ Account systems, pricing, hosted agent execution, and duplicated full API refere
 
 ## Deferred
 
-Custom domain: not recorded. The user approved GitHub Pages at `https://manchhq.github.io/website/`.
+Custom domain: not recorded. The user requested the organization Pages URL `https://manchhq.github.io/`, replacing the initial `/website/` deployment plan.

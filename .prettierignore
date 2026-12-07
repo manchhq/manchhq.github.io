@@ -1,0 +1,5 @@
+docs/MANIFEST.md
+scripts/vendor/
+scripts/build-manifest.py
+package-lock.json
+examples/target/

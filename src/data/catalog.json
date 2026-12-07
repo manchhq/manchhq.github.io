@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-12-07",
+  "revisions": {
+    "manch": "c4eb36e60967063dfe8268f561509ca83ae40e02",
+    "katha": "b0c9ad8ce329436f57baef46f4dab7654d710e07",
+    "kathputli": "ba29bcc0ceb70557284e1f2c6fb505cf2f64cd3c"
+  },
+  "crates": [
+    {
+      "project": "manch",
+      "name": "manch-protocol",
+      "path": "crates/manch-protocol/Cargo.toml",
+      "description": "The contracts for Manch: Agent, Tool, Channel, and MemoryStore traits, built on the Agent Client Protocol vocabulary.",
+      "status": "unreleased"
+    },
+    {
+      "project": "manch",
+      "name": "manch-dto",
+      "path": "crates/manch-dto/Cargo.toml",
+      "description": "Shared data-transfer objects for the Manch desktop app, with optional TypeScript generation via ts-rs.",
+      "status": "unreleased"
+    },
+    {
+      "project": "manch",
+      "name": "manch-llm",
+      "path": "crates/manch-llm/Cargo.toml",
+      "description": "BYOK provider clients for Manch (Anthropic, Gemini, OpenAI), implementing manch_protocol::Agent.",
+      "status": "unreleased"
+    },
+    {
+      "project": "manch",
+      "name": "manch-acp",
+      "path": "crates/manch-acp/Cargo.toml",
+      "description": "Framework-agnostic ACP host for Manch — wraps external CLI agents (Claude Code, Gemini CLI, Codex) as manch_protocol::Agent.",
+      "status": "unreleased"
+    },
+    {
+      "project": "manch",
+      "name": "manch-core",
+      "path": "crates/manch-core/Cargo.toml",
+      "description": "Manch runtime: registries + the prompt/tool loop. Framework-free, domain-free.",
+      "status": "unreleased"
+    },
+    {
+      "project": "manch",
+      "name": "manch-server",
+      "path": "apps/server/Cargo.toml",
+      "description": "Optional, domain-free self-hostable Manch server exposing the core over ConnectRPC.",
+      "status": "unreleased"
+    },
+    {
+      "project": "manch",
+      "name": "manch-desktop",
+      "path": "apps/desktop/src-tauri/Cargo.toml",
+      "description": "Optional Tauri desktop consumer of the Manch runtime.",
+      "status": "unreleased"
+    },
+    {
+      "project": "katha",
+      "name": "katha",
+      "path": "katha/Cargo.toml",
+      "description": "Event sourcing core traits and types for Rust (SQLite/Postgres backend in katha-sqlx)",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "katha",
+      "name": "katha-macros",
+      "path": "katha-macros/Cargo.toml",
+      "description": "Proc-macro helpers for katha — #[derive(EventName)] and friends",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "katha",
+      "name": "katha-sqlx",
+      "path": "katha-sqlx/Cargo.toml",
+      "description": "SQLite/Postgres event-sourcing backend for katha (SqlxEventStore, SqlxCommandStore)",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "katha",
+      "name": "katha-libsql",
+      "path": "katha-libsql/Cargo.toml",
+      "description": "Turso/libSQL event-sourcing backend for katha",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "katha",
+      "name": "katha-turso",
+      "path": "katha-turso/Cargo.toml",
+      "description": "Local-first Turso sync event store for katha",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "katha",
+      "name": "katha-rusqlite",
+      "path": "katha-rusqlite/Cargo.toml",
+      "description": "Rusqlite event store for katha with optional managed PowerSync support",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "katha",
+      "name": "katha-powersync",
+      "path": "katha-powersync/Cargo.toml",
+      "description": "Managed PowerSync event-sourcing backend for katha",
+      "status": "published",
+      "version": "0.3.0",
+      "repository": "https://github.com/manchhq/katha",
+      "docsVerified": true
+    },
+    {
+      "project": "kathputli",
+      "name": "kathputli",
+      "path": "kathputli/Cargo.toml",
+      "description": "Minimal typed-mailbox actor framework over Tokio — actors respond to messages like puppets to strings",
+      "status": "published",
+      "version": "0.2.1",
+      "repository": "https://github.com/manchhq/kathputli",
+      "docsVerified": true
+    }
+  ]
+}

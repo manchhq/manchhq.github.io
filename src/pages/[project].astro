@@ -1,0 +1,217 @@
+---
+import { Code } from 'astro:components';
+import Site from '../layouts/Site.astro';
+import { projects } from '../data/projects';
+import catalog from '../data/catalog.json';
+import manchExample from '../../examples/src/bin/manch.rs?raw';
+import kathaExample from '../../examples/src/bin/katha.rs?raw';
+import kathputliExample from '../../examples/src/bin/kathputli.rs?raw';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { project: project.slug },
+    props: { project },
+  }));
+}
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repository = `https://github.com/manchhq/${project.slug}`;
+const revision = catalog.revisions[project.slug];
+const source = `${repository}/blob/${revision}`;
+const examples = {
+  manch: manchExample,
+  katha: kathaExample,
+  kathputli: kathputliExample,
+};
+const published = catalog.crates.find(
+  (crate) => crate.name === project.slug && crate.status === 'published',
+);
+const install =
+  project.slug === 'manch'
+    ? `git clone https://github.com/manchhq/manch.git\ncd manch\ngit checkout ${revision}\ncargo test -p manch-core --lib`
+    : `cargo add ${project.slug}@${published?.version}`;
+---
+
+<Site
+  title={`${project.name} — ${project.title} | Manch ecosystem`}
+  description={project.description}
+  current={project.slug}
+>
+  <div class={`project-banner ${project.slug}`}>
+    <div class="shell project-banner-inner">
+      <div>
+        <a class="breadcrumb" href={base}>
+          Manch ecosystem
+        </a>
+        <p class="project-name">
+          {project.name} <span>{project.meaning}</span>
+        </p>
+        <h1>{project.title}</h1>
+        <p class="project-lede">{project.description}</p>
+        <div class="banner-actions">
+          <a class="button" href="#get-started">
+            Get started
+          </a>
+          <a class="text-link" href={repository}>
+            View source <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <span class="banner-script" lang="hi" aria-hidden="true">
+        {project.devanagari}
+      </span>
+    </div>
+  </div>
+  <div class="shell docs-grid">
+    <aside class="docs-aside" aria-label={`${project.name} page guide`}>
+      <div class="aside-sticky">
+        <span class="status">{project.status}</span>
+        <nav aria-label="On this page">
+          <a href="#overview">Overview</a>
+          <a href="#get-started">Get started</a>
+          <a href="#example">Example</a>
+          {project.slug === 'katha' && (
+            <a href="#adapters">Choose an adapter</a>
+          )}
+          <a href="#maturity">Status and boundaries</a>
+        </nav>
+        <div class="aside-resources">
+          <strong>Go to the code</strong>
+          <a href={`${source}/${project.quickPath}`}>Technical guide</a>
+          <a
+            href={
+              published
+                ? `https://docs.rs/${project.slug}/${published.version}/`
+                : `${source}/${project.docsPath}`
+            }
+          >
+            {published ? 'API documentation' : 'API source (unreleased)'}
+          </a>
+          <a href={`${repository}/tree/${revision}/${project.examplesPath}`}>
+            Examples and tests
+          </a>
+          <a href={`${base}libraries/#${project.slug}`}>
+            Crates in this project
+          </a>
+        </div>
+      </div>
+    </aside>
+    <article class="docs-content">
+      <section id="overview">
+        <h2>What it does</h2>
+        <p>{project.problem}</p>
+        <p>{project.approach}</p>
+        <div class="use-note">
+          <h3>Reach for {project.name} when…</h3>
+          <p>{project.use}</p>
+        </div>
+        <dl class="feature-list">
+          {project.features.map(([name, description]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section id="get-started">
+        <h2>{project.start}</h2>
+        <Code code={install} lang="sh" theme="github-light" />
+        <ol class="steps">
+          {project.steps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        {project.slug !== 'manch' && (
+          <p>
+            <a href={`https://crates.io/crates/${project.slug}`}>
+              Published package
+            </a>
+            .{' '}
+            {project.slug === 'kathputli'
+              ? 'The example also needs async-trait and Tokio; see the runnable example manifest for dependencies.'
+              : 'The example also uses katha-macros and uuid; see the runnable example manifest for dependencies.'}
+          </p>
+        )}
+        <p>
+          <a href="https://github.com/manchhq/manchhq.github.io#runnable-examples">
+            Runnable examples and dependency manifest
+          </a>
+        </p>
+      </section>
+      <section id="example">
+        <h2>{project.exampleTitle}</h2>
+        <p>{project.exampleIntro}</p>
+        <div class="code-caption">
+          <span>{project.slug}.rs</span>
+          <span>Rust</span>
+        </div>
+        <Code
+          code={examples[project.slug].trim()}
+          lang="rust"
+          theme="github-light"
+        />
+        <p class="example-note">{project.exampleNote}</p>
+        <Code
+          code={`cargo run --locked --manifest-path examples/Cargo.toml --bin ${project.slug}`}
+          lang="sh"
+          theme="github-light"
+        />
+        <p>
+          Run this command from the website repository. Read the{' '}
+          <a href={`${source}/${project.quickPath}`}>project guide</a> for a
+          fuller walkthrough.
+        </p>
+      </section>
+      {project.slug === 'katha' && (
+        <section id="adapters">
+          <h2>Choose your persistence boundary</h2>
+          <p>
+            Start with your database and sync requirements. Each adapter is a
+            separate crate; inspect its features and platform requirements
+            before adding it.
+          </p>
+          <div class="adapter-list">
+            {catalog.crates
+              .filter(
+                (crate) =>
+                  crate.project === 'katha' &&
+                  !['katha', 'katha-macros'].includes(crate.name),
+              )
+              .map((crate) => (
+                <div>
+                  <h3>
+                    <a href={`${base}libraries/#${crate.name}`}>{crate.name}</a>
+                  </h3>
+                  <p>{crate.description}</p>
+                </div>
+              ))}
+          </div>
+        </section>
+      )}
+      <section id="maturity">
+        <h2>Status and boundaries</h2>
+        <p>{project.maturity}</p>
+        <p>{project.limits}</p>
+        <p class="source-note">
+          Content checked {catalog.checkedAt} against{' '}
+          <a href={`${repository}/tree/${revision}`}>
+            {project.name} source revision {revision.slice(0, 7)}
+          </a>{' '}
+          and the package registry. API details belong in the project’s own
+          documentation.
+        </p>
+      </section>
+      <div class="docs-next">
+        <h2>Find the right piece.</h2>
+        <p>
+          Compare the crates and their release status before choosing a
+          dependency.
+        </p>
+        <a class="text-link" href={`${base}libraries/`}>
+          Open the crate catalog
+        </a>
+      </div>
+    </article>
+  </div>
+</Site>
