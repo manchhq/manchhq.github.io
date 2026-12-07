@@ -7,7 +7,7 @@ const titles = new Set();
 const descriptions = new Set();
 
 for (const route of routes) {
-  test(`production /${route} has metadata and working project-base links`, () => {
+  test(`production /${route} has metadata and working root-site links`, () => {
     const html = readFileSync(`dist/${route}index.html`, 'utf8');
     const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
     const description = html.match(
@@ -29,21 +29,21 @@ for (const route of routes) {
     assert.match(html, /href="#main"/);
     assert.match(html, /<main id="main"/);
     assert.ok(
-      html.includes(`https://manchhq.github.io/website/${route}`),
+      html.includes(`https://manchhq.github.io/${route}`),
       'canonical URL',
     );
     for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
       assert.ok(
-        href.startsWith('/website/'),
-        `${href} includes GitHub Pages base`,
+        href.startsWith('/') && !href.startsWith('/website/'),
+        `${href} uses the organization site root`,
       );
-      const path = href.split(/[?#]/)[0].replace('/website/', '');
+      const path = href.split(/[?#]/)[0].slice(1);
       assert.ok(existsSync(`dist/${path}`), `${href} exists in build`);
     }
     for (const [, href] of html.matchAll(/href="([^"\s]+#[^"\s]+)"/g)) {
       if (href.startsWith('http')) continue;
       const [target, fragment] = href.split('#');
-      const documentPath = target ? target.replace('/website/', '') : route;
+      const documentPath = target ? target.slice(1) : route;
       const document = readFileSync(`dist/${documentPath}index.html`, 'utf8');
       assert.ok(
         document.includes(`id="${fragment}"`),

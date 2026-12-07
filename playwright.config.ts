@@ -8,7 +8,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run preview -- --port 4321',
     env: { ASTRO_PREVIEW_BACKGROUND: '0' },
-    url: 'http://127.0.0.1:4321/website/',
+    url: 'http://127.0.0.1:4321/',
     reuseExistingServer: !process.env.CI,
   },
 });

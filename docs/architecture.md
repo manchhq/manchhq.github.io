@@ -49,6 +49,6 @@ Builds run serially while these constraints remain unrecorded.
 
 ## Traps
 
-- GitHub project Pages serves under `/website/`; every internal URL must include the configured base (approved deployment URL).
+- GitHub organization Pages serves at `https://manchhq.github.io/` from `manchhq/manchhq.github.io`; Astro's base is `/`. Internal links and assets must remain at the site root (`astro.config.mjs`, user request to use the root URL).
 - “Manch ecosystem” includes three projects; “Manch agent runtime” identifies one project (issue #1).
 - A Cargo manifest permitting publication is not release evidence. Check crates.io and repository ownership before adding installation instructions (issue #1).

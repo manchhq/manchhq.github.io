@@ -1,8 +1,8 @@
 # Manch ecosystem website
 
-The public introduction to [Manch](https://github.com/manchhq/manch), [Katha](https://github.com/manchhq/katha), and [Kathputli](https://github.com/manchhq/kathputli). Implements [issue #1](https://github.com/manchhq/website/issues/1).
+The public introduction to [Manch](https://github.com/manchhq/manch), [Katha](https://github.com/manchhq/katha), and [Kathputli](https://github.com/manchhq/kathputli). Implements [issue #1](https://github.com/manchhq/manchhq.github.io/issues/1).
 
-Production destination: **https://manchhq.github.io/website/**. The first site deployment happens after this implementation PR merges into `main` and the Website workflow succeeds. The URL is not a claim that the first deployment has already completed.
+Production URL: **https://manchhq.github.io/**. The `manchhq/manchhq.github.io` repository serves the organization site at the domain root. The Website workflow builds and deploys `main` after its checks succeed.
 
 ## Local development
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4321/website/. The five routes are `/website/`, `/website/manch/`, `/website/katha/`, `/website/kathputli/`, and `/website/libraries/`.
+Open http://127.0.0.1:4321/. The five routes are `/`, `/manch/`, `/katha/`, `/kathputli/`, and `/libraries/`.
 
 ```sh
 npm run check
@@ -48,7 +48,7 @@ Hosting is GitHub Pages with **GitHub Actions** as its build source. `.github/wo
 For a new repository, a maintainer enables Pages once in **Settings → Pages → Build and deployment → Source → GitHub Actions**. The equivalent authenticated API command is:
 
 ```sh
-gh api --method POST repos/manchhq/website/pages -f build_type=workflow
+gh api --method POST repos/manchhq/manchhq.github.io/pages -f build_type=workflow
 ```
 
 If Pages already exists with another source, use `--method PUT` with the same `build_type`. GitHub creates the `github-pages` environment on deployment; any environment policy must allow `main`. Verify the Website workflow's deployment job and load all five production routes before marking the production acceptance criterion complete.

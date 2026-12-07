@@ -16,7 +16,7 @@ for (const url of links) {
     const response = await fetch(url, {
       headers: {
         'User-Agent':
-          'manch-website-link-check (https://github.com/manchhq/website)',
+          'manch-website-link-check (https://github.com/manchhq/manchhq.github.io)',
         Accept: 'text/html',
       },
       signal: AbortSignal.timeout(30000),

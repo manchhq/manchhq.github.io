@@ -37,7 +37,7 @@ for project in ('manch', 'katha', 'kathputli'):
             'status': 'unreleased',
         }
         request = urllib.request.Request(f'https://crates.io/api/v1/crates/{name}', headers={
-            'User-Agent': 'manch-website-audit (https://github.com/manchhq/website)',
+            'User-Agent': 'manch-website-audit (https://github.com/manchhq/manchhq.github.io)',
         })
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
